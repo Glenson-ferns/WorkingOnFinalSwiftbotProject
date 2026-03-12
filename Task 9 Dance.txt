@@ -1,0 +1,79 @@
+Task 9: Dance
+The purpose of this program is to make your SwiftBot perform a dance routine in which
+steps consist of only forward and spinning movements.
+The dance is determined by the user input. However, we will make this problem slightly
+more interesting by
+using different number systems. We will be using binary, decimal, octal and hexadecimal
+number systems. So, your program should also serve as a number converter.
+When the program starts it should prompt the user to scan a QR code which contains a
+hexadecimal number of either 1 or 2 digits (e.g., ‘F’ or ‘1F’). The letters in the hexadecimal
+number should be case insensitive. The program should be able to accept multiple
+hexadecimal numbers in one QR code. When multiple hexadecimal numbers are provided,
+the values should be separated by an ampersand (“ & ”). When multiple values are
+specified, the SwiftBot will execute them in sequence. For example, when given ‘1F&2D’,
+the Swiftbot should execute the dance routine for '1F' and then perform a second routine
+for '2D'. A user can specify only up to five hexadecimal values using one QR code. Before
+moving, the SwiftBot should verify the values are correct. It should ignore any incorrect
+values and perform the dance move for only the correct ones. If any value is ignored, the
+user should be notified of the ignored values before the dance move.
+The program should convert this hexadecimal number into the octal, decimal and binary
+equivalents. For example, if the user enters 5A, the octal equivalent is 132, the decimal
+equivalent is 90 and the binary equivalent is 1011010.
+These converted numbers determine the dance routine parameters.
+The speed of the SwiftBot is determined by the octal equivalent of the given hexadecimal
+number. However, if the octal number is smaller than 50 then the speed should be set to
+that octal number + 50. If the octal number exceeds the speed limit of the wheels of the
+SwiftBot, the speed should be set to the maximum limit of SwiftBot.
+The colour of the underlights of the SwiftBot is created by mixing different values of red,
+green, and blue. The red value should be the decimal equivalent of the given hexadecimal
+number; the green value should be equal to the remainder of the decimal equivalent when
+divided by 80, multiplied by 3; the blue value should be equal to the greater of the two
+(red or green) values.
+The movements of the robot (forward or spin) are determined by the binary equivalent of
+the given hexadecimal number. Specifically, the movements should be as follows: reading.
+
+the binary number from right to left one digit at a time, the SwiftBot should move forward
+when the digit is equal to 1, and spin when the digit is equal to zero. So, for example,
+1011010 should make the robot to spin, move forward, spin, move forward, move forward,
+spin and finally move forward. If the hexadecimal is one digit long, the duration of forward
+movement should be 1 second. If the hexadecimal is two digits long, the duration of
+forward movement should be 0.5 seconds.
+Before the SwiftBot starts moving, the program should display the following information:
+Hexadecimal value given, the octal, decimal and binary equivalents, the speed at which
+the SwiftBot robot will be moving, and the red, green, and blue values that make the LED
+colour.
+Here are three examples of output:
+F, 17, 15, 1111, speed = 67, LED colour (red 15, green 45, blue 45).
+3F, 77, 63, 111111, speed = 77, LED colour (red 63, green 189, blue 189).
+C8, 310, 200, 11001000, speed = 100, LED colour (red 200, green 120, blue 200).
+The underlights in the SwiftBot should be set to the right colour and the SwiftBot should
+start moving.
+When the SwiftBot completes its last move, it should switch off the LED, and ask the user
+if they would like to enter another hex number. The user may respond yes by pressing the
+‘Y’ button on the SwiftBot and the program should prompt the user to scan another QR
+code. If the user responds ‘NO’ by pressing ‘X’ button on the SwiftBot, the program should
+sort all the hexadecimals that the user has entered so far in ascending order, write the
+sorted numbers to a text file, and display the file path the log file is saved, before
+terminating the program.
+The program must incorporate a ‘proper’ algorithm for doing the conversion and must NOT
+use any Java built-in methods to do the conversion.
+This program should be implemented using a command-line user interface (input and
+output printed in the command prompt). Your program should make appropriate error
+checks and exception handling in order to ensure that the input values are within the valid
+range specified in the task description. Invalid input should be rejected, and informative
+error messages should be displayed, prompting the user for new input. The software
+should be designed to enhance user experience and ease of use.
+While the description above outline the required core functionalities, higher grades will be
+awarded for additional features. These additional functionalities must not replace or
+conflict with the required functionalities of the task. They should be substantial, improve
+the usability of your program and clearly demonstrate your software development skills.
+A substantial additional functionality should:
+▪ accept an input from the user,
+▪ perform meaningful processing based on that input and
+▪ produce an output directly related to the SwiftBot’s movement or behaviour
+
+You may include as many additional functionalities as you wish, however, implementing
+one substantial additional functionality is sufficient to achieve an A* grade. You may find
+it useful to discuss this with your tutor.
+For testing purposes, you may use any free QR code generator (such as https://qr.io) to
+create text-based QR codes
